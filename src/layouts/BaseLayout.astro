@@ -1,0 +1,160 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = '鄭翔元 (Hsiang-Yuan Cheng) — 資訊管理與資訊安全研究作品集：開源漏洞揭露、AI 代理安全與軟體安全工程。',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="zh-Hant" data-lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';"
+    />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <script is:inline>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('portfolio-theme');
+          if (savedTheme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+          var savedLang = localStorage.getItem('portfolio-lang');
+          if (savedLang === 'en' || savedLang === 'zh') {
+            document.documentElement.setAttribute('data-lang', savedLang);
+            document.documentElement.lang = savedLang === 'en' ? 'en' : 'zh-Hant';
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen antialiased selection:bg-teal-500/20 selection:text-teal-300">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-teal-600 focus:text-white focus:rounded"
+    >
+      跳至主要內容 / Skip to main content
+    </a>
+
+    <header class="sticky top-0 z-40 border-b hairline-rule backdrop-blur-md bg-[var(--bg)]/85">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href={`${base}/`} class="flex items-center gap-2.5 font-semibold tracking-tight text-sm sm:text-base">
+          <span class="font-mono text-xs px-2 py-0.5 rounded border border-[var(--accent)] accent-text">
+            Johnnnny0823
+          </span>
+          <span>
+            <span data-i18n="zh">鄭翔元｜資安與 AI 工程</span>
+            <span data-i18n="en">Hsiang-Yuan Cheng</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-sm muted-text">
+          <a href={`${base}/#about`} class="hover:text-[var(--text)] transition-colors">
+            <span data-i18n="zh">關於我</span><span data-i18n="en">About</span>
+          </a>
+          <a href={`${base}/#vulnerability-disclosure`} class="hover:text-[var(--text)] transition-colors">
+            <span data-i18n="zh">漏洞揭露</span><span data-i18n="en">Disclosures</span>
+          </a>
+          <a href={`${base}/#security-research`} class="hover:text-[var(--text)] transition-colors">
+            <span data-i18n="zh">資安研究</span><span data-i18n="en">Research</span>
+          </a>
+          <a href={`${base}/#projects`} class="hover:text-[var(--text)] transition-colors">
+            <span data-i18n="zh">工程作品</span><span data-i18n="en">Projects</span>
+          </a>
+          <a href={`${base}/#competitions`} class="hover:text-[var(--text)] transition-colors">
+            <span data-i18n="zh">競賽榮譽</span><span data-i18n="en">Awards</span>
+          </a>
+          <a href={`${base}/#contact`} class="hover:text-[var(--text)] transition-colors">
+            <span data-i18n="zh">聯絡</span><span data-i18n="en">Contact</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="lang-toggle"
+            type="button"
+            aria-label="切換中英文 / Toggle language"
+            class="font-mono text-xs px-2.5 py-1.5 rounded border hairline-rule hover:border-[var(--accent)] transition-colors cursor-pointer"
+          >
+            <span data-i18n="zh">EN</span>
+            <span data-i18n="en">中文</span>
+          </button>
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="切換深淺色主題 / Toggle dark mode"
+            class="font-mono text-xs px-2.5 py-1.5 rounded border hairline-rule hover:border-[var(--accent)] transition-colors cursor-pointer"
+          >
+            <span class="dark:hidden">Dark</span>
+            <span class="hidden dark:inline">Light</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="border-t hairline-rule mt-20 py-10 text-xs muted-text">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between gap-4">
+        <div>
+          <p class="font-medium text-[var(--text)]">
+            <span data-i18n="zh">鄭翔元（Hsiang-Yuan Cheng）｜資訊安全研究與 AI 工程作品集</span>
+            <span data-i18n="en">Hsiang-Yuan Cheng — Security Research &amp; AI Engineering Portfolio</span>
+          </p>
+          <p class="mt-1">
+            <span data-i18n="zh">純靜態架構（Astro + TypeScript + Tailwind），無第三方追蹤與個資收集。</span>
+            <span data-i18n="en">Static site built with security-by-design. Zero analytics or third-party trackers.</span>
+          </p>
+        </div>
+        <div class="font-mono flex items-center gap-4">
+          <a href="https://github.com/Johnnnny0823" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)]">
+            GitHub
+          </a>
+          <a href="https://hackerone.com/johnsnow94823" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)]">
+            HackerOne
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var langBtn = document.getElementById('lang-toggle');
+        var themeBtn = document.getElementById('theme-toggle');
+        if (langBtn) {
+          langBtn.addEventListener('click', function () {
+            var cur = document.documentElement.getAttribute('data-lang') || 'zh';
+            var next = cur === 'zh' ? 'en' : 'zh';
+            document.documentElement.setAttribute('data-lang', next);
+            document.documentElement.lang = next === 'en' ? 'en' : 'zh-Hant';
+            try { localStorage.setItem('portfolio-lang', next); } catch (e) {}
+          });
+        }
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            var isDark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

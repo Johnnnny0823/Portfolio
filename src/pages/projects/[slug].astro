@@ -1,0 +1,161 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const p = entry.data;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<BaseLayout title={`${p.title.zh}｜鄭翔元`} description={p.summary.zh}>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <div class="mb-8">
+      <a href={`${base}/`} class="font-mono text-xs accent-text hover:underline">
+        ← <span data-i18n="zh">返回作品集首頁</span><span data-i18n="en">Back to Portfolio</span>
+      </a>
+    </div>
+
+    <header class="border-b hairline-rule pb-8 mb-10">
+      <div class="flex flex-wrap items-center gap-3 mb-3">
+        <span class="font-mono text-xs px-2.5 py-1 rounded border border-[var(--accent)] accent-text">
+          <span data-i18n="zh">{p.badge.zh}</span>
+          <span data-i18n="en">{p.badge.en}</span>
+        </span>
+        <span class="font-mono text-xs muted-text">
+          <span data-i18n="zh">{p.status.zh}</span>
+          <span data-i18n="en">{p.status.en}</span>
+        </span>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug mb-3">
+        <span data-i18n="zh">{p.title.zh}</span>
+        <span data-i18n="en">{p.title.en}</span>
+      </h1>
+      <p class="text-base muted-text mb-5">
+        <span data-i18n="zh">{p.subtitle.zh}</span>
+        <span data-i18n="en">{p.subtitle.en}</span>
+      </p>
+
+      <div class="flex flex-wrap gap-2 mb-5">
+        {p.tags.map((tag) => (
+          <span class="font-mono text-xs px-2 py-0.5 rounded bg-[var(--bg-subtle)] muted-text">
+            {tag}
+          </span>
+        ))}
+      </div>
+
+      {p.repoUrl && (
+        <div class="pt-2">
+          <a
+            href={p.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 font-mono text-xs px-3 py-2 rounded border border-[var(--accent)] accent-text hover:bg-[var(--accent-soft)] transition-colors"
+          >
+            <span>Repository: {p.repoLabel ?? p.repoUrl}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      )}
+    </header>
+
+    {p.images.length > 0 && (
+      <section class="mb-12 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {p.images.map((img) => (
+          <figure class="surface-card rounded-lg overflow-hidden p-3">
+            <img
+              src={`${base}${img.src}`}
+              alt={img.captionZh}
+              loading="lazy"
+              class="w-full h-56 object-contain rounded bg-black/5 dark:bg-black/30"
+            />
+            <figcaption class="text-xs muted-text mt-2.5 leading-relaxed">
+              <span data-i18n="zh">{img.captionZh}</span>
+              <span data-i18n="en">{img.captionEn}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </section>
+    )}
+
+    <div class="space-y-8 text-sm sm:text-base leading-relaxed">
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="surface-card rounded-lg p-6">
+          <h2 class="font-mono text-xs uppercase tracking-wider accent-text mb-2">Problem</h2>
+          <p data-i18n="zh">{p.problem.zh}</p>
+          <p data-i18n="en">{p.problem.en}</p>
+        </div>
+        <div class="surface-card rounded-lg p-6">
+          <h2 class="font-mono text-xs uppercase tracking-wider accent-text mb-2">Motivation</h2>
+          <p data-i18n="zh">{p.motivation.zh}</p>
+          <p data-i18n="en">{p.motivation.en}</p>
+        </div>
+      </section>
+
+      <section class="surface-card rounded-lg p-6">
+        <h2 class="font-mono text-xs uppercase tracking-wider accent-text mb-3">My Contribution</h2>
+        <ul class="list-disc pl-5 space-y-1.5" data-i18n="zh">
+          {p.myContribution.zh.map((item) => <li>{item}</li>)}
+        </ul>
+        <ul class="list-disc pl-5 space-y-1.5" data-i18n="en">
+          {p.myContribution.en.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+
+      <section class="surface-card rounded-lg p-6">
+        <h2 class="font-mono text-xs uppercase tracking-wider accent-text mb-2">Implementation &amp; Scope</h2>
+        <p data-i18n="zh">{p.aiCollaboration.zh}</p>
+        <p data-i18n="en">{p.aiCollaboration.en}</p>
+      </section>
+
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="surface-card rounded-lg p-6">
+          <h2 class="font-mono text-xs uppercase tracking-wider accent-text mb-2">Architecture</h2>
+          <p data-i18n="zh">{p.architecture.zh}</p>
+          <p data-i18n="en">{p.architecture.en}</p>
+        </div>
+        <div class="surface-card rounded-lg p-6">
+          <h2 class="font-mono text-xs uppercase tracking-wider accent-text mb-2">Methodology</h2>
+          <p data-i18n="zh">{p.methodology.zh}</p>
+          <p data-i18n="en">{p.methodology.en}</p>
+        </div>
+      </section>
+
+      <section class="surface-card rounded-lg p-6">
+        <h2 class="font-mono text-xs uppercase tracking-wider accent-text mb-2">Evaluation</h2>
+        <p data-i18n="zh">{p.evaluation.zh}</p>
+        <p data-i18n="en">{p.evaluation.en}</p>
+      </section>
+
+      <section class="surface-card rounded-lg p-6">
+        <h2 class="font-mono text-xs uppercase tracking-wider accent-text mb-3">Evidence</h2>
+        <ul class="list-disc pl-5 space-y-1.5" data-i18n="zh">
+          {p.evidence.zh.map((item) => <li>{item}</li>)}
+        </ul>
+        <ul class="list-disc pl-5 space-y-1.5" data-i18n="en">
+          {p.evidence.en.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="surface-card rounded-lg p-6">
+          <h2 class="font-mono text-xs uppercase tracking-wider accent-text mb-2">Limitations</h2>
+          <p data-i18n="zh">{p.limitations.zh}</p>
+          <p data-i18n="en">{p.limitations.en}</p>
+        </div>
+        <div class="surface-card rounded-lg p-6">
+          <h2 class="font-mono text-xs uppercase tracking-wider accent-text mb-2">Lessons Learned</h2>
+          <p data-i18n="zh">{p.lessonsLearned.zh}</p>
+          <p data-i18n="en">{p.lessonsLearned.en}</p>
+        </div>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

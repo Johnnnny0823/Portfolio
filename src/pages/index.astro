@@ -1,0 +1,476 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  SITE_META,
+  TERMINAL_LINES,
+  DISCLOSURES,
+  RESEARCH_INTERESTS,
+  WRITEUPS,
+  COMPETITIONS,
+  CERTIFICATES,
+  SKILLS_ROADMAP,
+} from '../data/portfolioData';
+
+const allProjects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const securityProjects = allProjects.filter((p) => p.data.category === 'security');
+const aiProjects = allProjects.filter((p) => p.data.category === 'ai-security');
+const engineeringProjects = allProjects.filter(
+  (p) => p.data.category === 'engineering' || p.data.category === 'competition'
+);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<BaseLayout title="鄭翔元｜資訊安全研究與 AI 工程作品集">
+  <!-- 1. HERO -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-16 border-b hairline-rule">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-7">
+        <p class="font-mono text-xs uppercase tracking-widest accent-text mb-3">
+          <span data-i18n="zh">2027 資訊安全碩士班申請｜研究與工程作品集</span>
+          <span data-i18n="en">2027 M.S. Information Security Applicant | Research Portfolio</span>
+        </p>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight mb-4">
+          <span data-i18n="zh">鄭翔元｜從資訊管理與系統實作走向安全驗證</span>
+          <span data-i18n="en">Hsiang-Yuan Cheng — Software Security &amp; AI Engineering</span>
+        </h1>
+        <p class="text-base sm:text-lg muted-text leading-relaxed mb-6">
+          <span data-i18n="zh">
+            中原大學資管系大四生，專注於應用程式安全、開源漏洞負責任揭露、威脅偵測原型與 AI 程式代理之工具執行防護。
+          </span>
+          <span data-i18n="en">
+            Senior IM student at CYCU focusing on application security, responsible vulnerability disclosure, threat detection, and AI coding agent guardrails.
+          </span>
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href="#security-research"
+            class="px-4 py-2.5 rounded text-sm font-medium bg-[var(--accent)] text-white dark:text-slate-950 hover:opacity-90 transition-opacity"
+          >
+            <span data-i18n="zh">瀏覽資安研究</span>
+            <span data-i18n="en">Explore Security Research</span>
+          </a>
+          <a
+            href="#vulnerability-disclosure"
+            class="px-4 py-2.5 rounded text-sm font-medium border hairline-rule hover:border-[var(--accent)] transition-colors"
+          >
+            <span data-i18n="zh">查看 GHSA 公開公告</span>
+            <span data-i18n="en">View Published GHSA</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Terminal-style profile block -->
+      <div class="lg:col-span-5 rounded-lg border hairline-rule overflow-hidden bg-[var(--terminal-bg)] text-[var(--terminal-text)] shadow-sm">
+        <div class="px-4 py-2.5 border-b border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
+          <span>profile.sh — bash</span>
+          <span>CYCU · IM</span>
+        </div>
+        <div class="p-4 sm:p-5 font-mono text-xs leading-relaxed space-y-2">
+          {TERMINAL_LINES.map((line) => (
+            <div class="flex flex-col">
+              <span class="text-teal-400">{line.key}:</span>
+              <span class="text-slate-200 pl-3 break-words" data-i18n="zh">{line.zh}</span>
+              <span class="text-slate-200 pl-3 break-words" data-i18n="en">{line.en}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT ME -->
+  <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b hairline-rule">
+    <h2 class="text-2xl font-bold tracking-tight mb-6">
+      <span data-i18n="zh">關於我｜從「能動」走向「安全且可驗證」</span>
+      <span data-i18n="en">About Me</span>
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm sm:text-base leading-relaxed">
+      <div class="md:col-span-2 space-y-4">
+        <p data-i18n="zh">
+          在資管系學會設計流程與資料庫後，我大量使用 AI 工具加速開發，卻也親眼見證許多「看似能動」的系統藏著寬鬆權限與資料驗證缺口；加上近期身邊發生 inline 訂位外洩盜刷與大碩個資外洩事件，促使我將重心轉向資訊安全研究。
+        </p>
+        <p data-i18n="en">
+          Trained in Information Management at CYCU, I saw firsthand how AI-accelerated apps often ship with weak access control—alongside recent real-world breaches in Taiwan—motivating me to pursue graduate research in software and AI agent security.
+        </p>
+        <p class="muted-text" data-i18n="zh">
+          我擅長安全需求分析、系統程式開發與負責任漏洞揭露；對於密碼學、逆向工程與形式化驗證，正透過研究所進修規劃持續深化。
+        </p>
+        <p class="muted-text" data-i18n="en">
+          My strengths lie in security boundary analysis, hands-on software engineering, and responsible disclosure, while building deeper foundations in cryptography, reverse engineering, and formal verification.
+        </p>
+      </div>
+      <div class="surface-card rounded-lg p-5 text-sm space-y-2.5">
+        <div class="font-mono text-xs accent-text uppercase tracking-wider">Quick Facts</div>
+        <div><span class="muted-text">GitHub:</span> <span class="font-mono">{SITE_META.handle}</span></div>
+        <div><span class="muted-text">HackerOne:</span> <span class="font-mono">{SITE_META.hackerone}</span></div>
+        <div><span class="muted-text">Kaggle:</span> <span class="font-mono">{SITE_META.kaggle}</span></div>
+        <div><span class="muted-text">TOEIC:</span> <span class="font-mono">805</span></div>
+        <div class="pt-2 border-t hairline-rule text-xs muted-text">
+          <span data-i18n="zh">所有成果皆明確區分個人實作貢獻與實驗限制。</span>
+          <span data-i18n="en">All entries clearly separate personal implementation contributions and limitations.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SELECTED SECURITY RESEARCH -->
+  <section id="security-research" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b hairline-rule">
+    <div class="flex items-baseline justify-between mb-6">
+      <h2 class="text-2xl font-bold tracking-tight">
+        <span data-i18n="zh">精選資訊安全研究</span>
+        <span data-i18n="en">Selected Security Research</span>
+      </h2>
+      <span class="font-mono text-xs muted-text">GHSA · CyberShield · Nudge</span>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {securityProjects.map((entry) => (
+        <a href={`${base}/projects/${entry.id}`} class="surface-card rounded-lg p-6 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-xs accent-text mb-2">
+              <span data-i18n="zh">{entry.data.badge.zh}</span>
+              <span data-i18n="en">{entry.data.badge.en}</span>
+            </div>
+            <h3 class="text-lg font-bold mb-2">
+              <span data-i18n="zh">{entry.data.title.zh}</span>
+              <span data-i18n="en">{entry.data.title.en}</span>
+            </h3>
+            <p class="text-sm muted-text leading-relaxed mb-4">
+              <span data-i18n="zh">{entry.data.summary.zh}</span>
+              <span data-i18n="en">{entry.data.summary.en}</span>
+            </p>
+          </div>
+          <div class="font-mono text-xs accent-text pt-3 border-t hairline-rule">
+            <span data-i18n="zh">閱讀完整研究紀錄 →</span>
+            <span data-i18n="en">Read walkthrough →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 4. OPEN-SOURCE VULNERABILITY DISCLOSURE -->
+  <section id="vulnerability-disclosure" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b hairline-rule">
+    <h2 class="text-2xl font-bold tracking-tight mb-3">
+      <span data-i18n="zh">開源軟體漏洞研究與負責任揭露</span>
+      <span data-i18n="en">Open-Source Vulnerability Disclosure</span>
+    </h2>
+    <p class="text-sm muted-text mb-6">
+      <span data-i18n="zh">僅呈現已公開安全公告、公開 CVE 本機重現經驗與已結案案例之方法學反思；尚未公開或受保密規範限制之通報不予揭露。</span>
+      <span data-i18n="en">Displays published advisories, local reproductions of known CVEs, and closed-case reflections only. Unpublished or embargoed reports are strictly withheld.</span>
+    </p>
+    <div class="space-y-4">
+      {DISCLOSURES.map((d) => (
+        <div class="surface-card rounded-lg p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="font-mono text-sm font-bold accent-text">{d.id}</span>
+            <span class="font-mono text-xs muted-text">{d.severity}</span>
+          </div>
+          <div class="text-sm font-semibold mb-1">{d.target}</div>
+          <div class="text-xs accent-text mb-2">
+            <span data-i18n="zh">{d.roleZh}</span>
+            <span data-i18n="en">{d.roleEn}</span>
+          </div>
+          <p class="text-sm muted-text leading-relaxed">
+            <span data-i18n="zh">{d.summaryZh}</span>
+            <span data-i18n="en">{d.summaryEn}</span>
+          </p>
+          {d.link && (
+            <div class="mt-3">
+              <a href={d.link} target="_blank" rel="noopener noreferrer" class="font-mono text-xs accent-text hover:underline">
+                Official Reference ↗
+              </a>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 5. AI & AGENT SECURITY -->
+  <section id="ai-security" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b hairline-rule">
+    <h2 class="text-2xl font-bold tracking-tight mb-6">
+      <span data-i18n="zh">AI 與程式代理安全研究</span>
+      <span data-i18n="en">AI &amp; Agent Security</span>
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {aiProjects.map((entry) => (
+        <a href={`${base}/projects/${entry.id}`} class="surface-card rounded-lg p-6 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-xs accent-text mb-2">
+              <span data-i18n="zh">{entry.data.badge.zh}</span>
+              <span data-i18n="en">{entry.data.badge.en}</span>
+            </div>
+            <h3 class="text-lg font-bold mb-2">
+              <span data-i18n="zh">{entry.data.title.zh}</span>
+              <span data-i18n="en">{entry.data.title.en}</span>
+            </h3>
+            <p class="text-sm muted-text leading-relaxed mb-4">
+              <span data-i18n="zh">{entry.data.summary.zh}</span>
+              <span data-i18n="en">{entry.data.summary.en}</span>
+            </p>
+          </div>
+          <div class="font-mono text-xs accent-text pt-3 border-t hairline-rule">
+            <span data-i18n="zh">檢視實驗設計與限制 →</span>
+            <span data-i18n="en">Inspect methodology &amp; limits →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 6. FEATURED ENGINEERING PROJECTS -->
+  <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b hairline-rule">
+    <h2 class="text-2xl font-bold tracking-tight mb-6">
+      <span data-i18n="zh">代表工程作品與跨領域專案</span>
+      <span data-i18n="en">Featured Engineering &amp; Interdisciplinary Projects</span>
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {engineeringProjects.map((entry) => (
+        <a href={`${base}/projects/${entry.id}`} class="surface-card rounded-lg p-6 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-xs accent-text mb-2">
+              <span data-i18n="zh">{entry.data.badge.zh}</span>
+              <span data-i18n="en">{entry.data.badge.en}</span>
+            </div>
+            <h3 class="text-base font-bold mb-2">
+              <span data-i18n="zh">{entry.data.title.zh}</span>
+              <span data-i18n="en">{entry.data.title.en}</span>
+            </h3>
+            <p class="text-sm muted-text leading-relaxed mb-4">
+              <span data-i18n="zh">{entry.data.summary.zh}</span>
+              <span data-i18n="en">{entry.data.summary.en}</span>
+            </p>
+          </div>
+          <div class="font-mono text-xs accent-text pt-3 border-t hairline-rule">
+            <span data-i18n="zh">查看專案詳情 →</span>
+            <span data-i18n="en">View case study →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 7. RESEARCH INTERESTS & 8. RESEARCH ARTICLES -->
+  <section id="research-interests" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b hairline-rule">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-7">
+        <h2 class="text-2xl font-bold tracking-tight mb-6">
+          <span data-i18n="zh">研究興趣</span>
+          <span data-i18n="en">Research Interests</span>
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {RESEARCH_INTERESTS.map((r) => (
+            <div class="surface-card rounded-lg p-5">
+              <h3 class="font-mono text-xs font-bold accent-text mb-2">{r.title}</h3>
+              <p class="text-sm muted-text leading-relaxed">
+                <span data-i18n="zh">{r.descZh}</span>
+                <span data-i18n="en">{r.descEn}</span>
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <h2 class="text-2xl font-bold tracking-tight mb-6">
+          <span data-i18n="zh">研究文章與技術紀錄</span>
+          <span data-i18n="en">Research Articles &amp; Writeups</span>
+        </h2>
+        {WRITEUPS.map((w) => (
+          <div class="surface-card rounded-lg p-6">
+            <div class="font-mono text-xs accent-text mb-2">
+              <span data-i18n="zh">{w.venueZh}</span>
+              <span data-i18n="en">{w.venueEn}</span>
+            </div>
+            <h3 class="text-base font-bold mb-2">{w.titleZh}</h3>
+            <p class="text-sm muted-text leading-relaxed mb-4">
+              <span data-i18n="zh">{w.summaryZh}</span>
+              <span data-i18n="en">{w.summaryEn}</span>
+            </p>
+            <a href={w.url} target="_blank" rel="noopener noreferrer" class="font-mono text-xs accent-text hover:underline">
+              Kaggle Code Dataset ↗
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. COMPETITIONS & AWARDS -->
+  <section id="competitions" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b hairline-rule">
+    <h2 class="text-2xl font-bold tracking-tight mb-6">
+      <span data-i18n="zh">競賽獲獎與國際參賽紀錄</span>
+      <span data-i18n="en">Competitions &amp; Awards</span>
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {COMPETITIONS.map((c) => (
+        <figure class="surface-card rounded-lg overflow-hidden flex flex-col">
+          <img
+            src={`${base}${c.photo}`}
+            alt={c.captionZh}
+            class="w-full h-52 object-contain bg-[var(--bg-subtle)] p-1.5"
+          />
+          <figcaption class="p-4 flex-1 flex flex-col justify-between text-xs space-y-2">
+            <div>
+              <div class="font-mono accent-text">{c.year}</div>
+              <div class="font-bold text-sm mt-0.5">
+                <span data-i18n="zh">{c.nameZh}</span>
+                <span data-i18n="en">{c.nameEn}</span>
+              </div>
+              <div class="muted-text mt-1">
+                <span data-i18n="zh">{c.resultZh}</span>
+                <span data-i18n="en">{c.resultEn}</span>
+              </div>
+            </div>
+            <div class="pt-2 border-t hairline-rule muted-text">
+              <span data-i18n="zh">{c.captionZh}</span>
+              <span data-i18n="en">{c.captionEn}</span>
+            </div>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <h3 class="text-lg font-bold tracking-tight mt-10 mb-4">
+      <span data-i18n="zh">專業證照與修課認證</span>
+      <span data-i18n="en">Certifications &amp; Course Credentials</span>
+    </h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {CERTIFICATES.map((cert) => (
+        <figure class="surface-card rounded-lg overflow-hidden flex flex-col">
+          <img
+            src={`${base}${cert.image}`}
+            alt={cert.titleZh}
+            class="w-full h-48 object-contain bg-[var(--bg-subtle)] p-1.5"
+          />
+          <figcaption class="p-4 flex-1 flex flex-col justify-between text-xs space-y-2">
+            <div>
+              <div class="font-mono accent-text">{cert.date}</div>
+              <div class="font-bold text-sm mt-0.5">
+                <span data-i18n="zh">{cert.titleZh}</span>
+                <span data-i18n="en">{cert.titleEn}</span>
+              </div>
+              <div class="muted-text mt-1">
+                <span data-i18n="zh">{cert.issuerZh}</span>
+                <span data-i18n="en">{cert.issuerEn}</span>
+              </div>
+            </div>
+            <div class="pt-2 border-t hairline-rule font-mono muted-text">
+              {cert.verifyUrl ? (
+                <a
+                  href={cert.verifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="accent-text hover:underline"
+                >
+                  {cert.verifyLabel} ↗
+                </a>
+              ) : (
+                <span>{cert.verifyLabel}</span>
+              )}
+            </div>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <!-- 10. EDUCATION & 11. SKILLS & LEARNING ROADMAP -->
+  <section id="roadmap" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b hairline-rule">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-4">
+        <h2 class="text-2xl font-bold tracking-tight mb-5">
+          <span data-i18n="zh">學歷背景</span>
+          <span data-i18n="en">Education</span>
+        </h2>
+        <div class="surface-card rounded-lg p-6 space-y-4 text-sm">
+          <div>
+            <div class="font-mono text-xs accent-text">2023 – 2027 (Expected)</div>
+            <div class="font-bold text-base mt-1">
+              <span data-i18n="zh">中原大學 資訊管理學系</span>
+              <span data-i18n="en">Chung Yuan Christian University — Information Management</span>
+            </div>
+            <div class="muted-text mt-1">
+              <span data-i18n="zh">資管乙班｜TOEIC 805 分</span>
+              <span data-i18n="en">B.B.A. Candidate | TOEIC 805</span>
+            </div>
+          </div>
+          <div class="pt-3 border-t hairline-rule">
+            <div class="font-mono text-xs accent-text">2020 – 2023</div>
+            <div class="font-bold mt-1">
+              <span data-i18n="zh">新北市立恆毅高級中學</span>
+              <span data-i18n="en">Heng Yee Catholic High School</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8">
+        <h2 class="text-2xl font-bold tracking-tight mb-5">
+          <span data-i18n="zh">技能現況與研究所進修路線</span>
+          <span data-i18n="en">Skills &amp; Learning Roadmap</span>
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm">
+          <div class="surface-card rounded-lg p-6">
+            <h3 class="font-mono text-xs font-bold accent-text mb-3">
+              <span data-i18n="zh">目前已具備基礎與實作經驗</span>
+              <span data-i18n="en">Current Foundations</span>
+            </h3>
+            <ul class="list-disc pl-5 space-y-2 muted-text" data-i18n="zh">
+              {SKILLS_ROADMAP.currentZh.map((s) => <li>{s}</li>)}
+            </ul>
+            <ul class="list-disc pl-5 space-y-2 muted-text" data-i18n="en">
+              {SKILLS_ROADMAP.currentEn.map((s) => <li>{s}</li>)}
+            </ul>
+          </div>
+          <div class="surface-card rounded-lg p-6">
+            <h3 class="font-mono text-xs font-bold accent-text mb-3">
+              <span data-i18n="zh">持續補強與預計深入方向</span>
+              <span data-i18n="en">Learning Roadmap</span>
+            </h3>
+            <ul class="list-disc pl-5 space-y-2 muted-text" data-i18n="zh">
+              {SKILLS_ROADMAP.learningZh.map((s) => <li>{s}</li>)}
+            </ul>
+            <ul class="list-disc pl-5 space-y-2 muted-text" data-i18n="en">
+              {SKILLS_ROADMAP.learningEn.map((s) => <li>{s}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. CONTACT -->
+  <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <div class="surface-card rounded-lg p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <h2 class="text-xl font-bold mb-2">
+          <span data-i18n="zh">聯絡與公開平台</span>
+          <span data-i18n="en">Contact &amp; Public Profiles</span>
+        </h2>
+        <p class="text-sm muted-text">
+          <span data-i18n="zh">歡迎透過 GitHub 或 HackerOne 與我交流開源安全研究、漏洞分析與軟體工程議題。</span>
+          <span data-i18n="en">Open to collaborating on open-source security research, vulnerability validation, and AI agent safety.</span>
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 font-mono text-xs">
+        <a
+          href={SITE_META.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2.5 rounded border border-[var(--accent)] accent-text hover:bg-[var(--accent-soft)] transition-colors"
+        >
+          GitHub / Johnnnny0823 ↗
+        </a>
+        <a
+          href={SITE_META.hackeroneUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2.5 rounded border hairline-rule hover:border-[var(--accent)] transition-colors"
+        >
+          HackerOne / johnsnow94823 ↗
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
